@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gemi"
+version = "0.1.0"
+authors = [
+    {name = "xlastfire"},
+]
+description = "🤖 gemi — the simplest Python library for Google Gemini web app"
+readme = "README.md"
+license = {file = "LICENSE"}
+keywords = [
+    "gemini", "google", "AI", "LLM", "chatbot",
+    "generative-ai", "async", "reverse-engineered"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "curl-cffi~=0.14.0",
+    "loguru~=0.7.3",
+    "orjson~=3.11.7",
+    "pydantic~=2.12.5",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+browser = ["browser-cookie3"]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "black",
+    "ruff",
+]
+
+[project.urls]
+Homepage = "https://github.com/xlastfire/gemi"
+Repository = "https://github.com/xlastfire/gemi"
+Issues = "https://github.com/xlastfire/gemi/issues"
+Documentation = "https://github.com/xlastfire/gemi#readme"
+
+[project.scripts]
+gemi = "gemi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["gemi*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
